@@ -73,6 +73,17 @@ main, .site-footer, .site-nav { position: relative; z-index: 1; }
   .brand { gap: 8px; } .brand span { font-size: 1rem; white-space: nowrap; } .brand b { font-size: 1.4rem; }
   .nav-cta { padding: 9px 14px; font-size: .82rem !important; white-space: nowrap; }
 }
+@media (max-width: 760px) {
+  /* The bottom dock carries the Book button on phones, so the header is just the brand, centred. */
+  .site-nav { justify-content: center; padding-block: 10px; }
+  .site-nav nav { display: none; }
+  .brand { min-width: 0; } .brand span { overflow: hidden; text-overflow: ellipsis; }
+  .hero { padding-top: 14px; padding-bottom: 40px; min-height: 0; }
+  .hero-logo { width: min(250px, 72%); }
+  .hero h1 { font-size: clamp(2.5rem, 12vw, 3.4rem); margin: 6px 0 14px; }
+  .lead { font-size: 1rem; }
+  .hero-actions { margin: 20px 0 12px; }
+}
 
 /* Hero */
 .hero { min-height: calc(100vh - 65px); min-height: calc(100svh - 65px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 30px clamp(18px, 5vw, 64px) 80px; position: relative; }
