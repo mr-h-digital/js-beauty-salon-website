@@ -32,6 +32,7 @@
       <li><a href="#prices">Prices</a></li>
       <li><a href="#specials">Specials</a></li>
       <li><a href="#why">Why J's</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#book" class="nav-cta">Book on WhatsApp</a></li>
     </ul>
   </nav>
@@ -133,6 +134,55 @@
       <li class="reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4l3 10 10 3-10 3-3 10-3-10-10-3 10-3 3-10ZM38 30l1.5 5 5 1.5-5 1.5L38 43l-1.5-5-5-1.5 5-1.5L38 30ZM10 32l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z" fill="currentColor"/></svg></span>Affordable prices</li>
     </ul>
     <p class="why-sign script reveal">Self care is always a good idea ♥</p>
+  </section>
+
+  <!-- MEET JODINE -->
+  <section class="meet" id="meet" aria-labelledby="meet-title">
+    <figure class="meet-photo reveal tilt">
+      <img src="images/jodine-swartz.webp" width="800" height="1000" loading="lazy" decoding="async"
+           alt="Jodine Swartz, owner of J's Beauty Salon, smiling in her pink salon in a cream jacket with a pink handbag">
+    </figure>
+    <div class="meet-copy reveal">
+      <p class="eyebrow">Meet the owner</p>
+      <h2 id="meet-title">Hi, I'm <span class="script">Jodine</span></h2>
+      <p>J's Beauty Salon is my little pink room where good hair days begin. Every appointment gets my full attention, quality products and care that's personal to you, whether you need a quick trim or a full wash, blow and flat iron.</p>
+      <p>Pop in by appointment, relax, and leave feeling confident and beautiful.</p>
+      <p class="meet-sign script">Jodine Swartz</p>
+      <a class="btn btn-primary" href="#book">Book with Jodine</a>
+    </div>
+  </section>
+
+  <!-- GALLERY: add more photos as <figure class="shot"> items -->
+  <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="section-head reveal">
+      <p class="eyebrow">Inside the salon</p>
+      <h2 id="gallery-title">Real hair, <span class="script">real smiles</span></h2>
+      <p class="sub">A peek at a normal day at J's. Tap a photo to see it bigger.</p>
+    </div>
+    <div class="gallery-stage">
+      <figure class="shot">
+        <button type="button" data-full="images/gallery-blow-dry.webp" aria-label="View larger: blow-drying a client's hair straight">
+          <img src="images/gallery-blow-dry.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Jodine blow-drying a client's hair straight with a brush">
+        </button>
+        <figcaption>Wash &amp; blow</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="images/gallery-sectioning.webp" aria-label="View larger: sectioning hair before the flat iron">
+          <img src="images/gallery-sectioning.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Jodine combing and sectioning a client's hair at the mirror">
+        </button>
+        <figcaption>Sectioned with care</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="images/gallery-mirror-smile.webp" aria-label="View larger: Jodine smiling in the mirror while styling">
+          <img src="images/gallery-mirror-smile.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Jodine smiling in the mirror while styling a client's long, sleek hair">
+        </button>
+        <figcaption>Sleek &amp; smooth</figcaption>
+      </figure>
+    </div>
+    <dialog class="lightbox" id="lightbox" aria-label="Photo">
+      <img src="" alt="">
+      <button type="button" class="lightbox-close" aria-label="Close">×</button>
+    </dialog>
   </section>
 
   <!-- PROMO: remove or add the `hidden` attribute to switch off -->

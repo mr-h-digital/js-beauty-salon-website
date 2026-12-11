@@ -194,6 +194,42 @@ main, .site-footer, .site-nav { position: relative; z-index: 1; }
 .footer-meta { font-size: .9rem; color: var(--plum-soft); }
 .footer-credit { font-size: .8rem; color: var(--plum-soft); margin-top: 6px; }
 
+/* ── Meet Jodine ── */
+.meet { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 70px); align-items: center; max-width: 1080px; margin: 0 auto; padding: 90px clamp(18px, 5vw, 40px) 40px; }
+.meet-photo { margin: 0; padding: 8px; border-radius: 260px 260px 26px 26px; background: var(--gold-grad); box-shadow: var(--shadow); transform-style: preserve-3d; transition: transform .15s linear; }
+.meet-photo img { display: block; width: 100%; height: auto; border-radius: 252px 252px 20px 20px; }
+.meet-copy { background: #fdf4f2e6; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(26px, 4vw, 44px); box-shadow: var(--shadow); }
+.meet-copy h2 { margin: 10px 0 18px; }
+.meet-copy p:not(.eyebrow) { color: var(--plum-soft); margin-bottom: 14px; }
+.meet-sign { font-size: 2.6rem; color: var(--rose) !important; margin: 6px 0 22px !important; line-height: 1; }
+@media (max-width: 800px) {
+  .meet { grid-template-columns: minmax(0, 1fr); padding-top: 60px; }
+  .meet-photo { max-width: 330px; margin-inline: auto; }
+}
+
+/* ── Gallery: a fanned deck that spreads out as you scroll (--g: 0 → 1) ── */
+.gallery { padding: 90px clamp(18px, 5vw, 40px) 40px; }
+.gallery-stage { --g: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 34px); max-width: 1080px; margin: 0 auto; perspective: 1500px; }
+.shot { --i: 0; margin: 0; background: #fff; padding: 12px 12px 16px; border-radius: 18px; box-shadow: var(--shadow); text-align: center; transform-origin: 50% 100%;
+  transform: translateX(calc((1 - var(--g)) * var(--i) * -102%)) translateZ(calc((1 - var(--g)) * -140px * var(--i) * var(--i)))
+             rotateY(calc((1 - var(--g)) * var(--i) * 32deg)) rotateZ(calc(var(--i) * (4deg - var(--g) * 6deg)));
+  will-change: transform; }
+.shot:nth-child(1) { --i: -1; z-index: 1; } .shot:nth-child(2) { --i: 0; z-index: 2; } .shot:nth-child(3) { --i: 1; z-index: 1; }
+.shot button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.shot button:hover img, .shot button:focus-visible img { transform: scale(1.05); }
+.shot button:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.shot figcaption { font-family: var(--script); font-size: 1.7rem; color: var(--rose); margin-top: 8px; line-height: 1.1; }
+@media (max-width: 760px) {
+  /* Phones: a swipeable strip instead of the fan */
+  .gallery-stage { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding: 10px 4px 22px; margin-inline: calc(-1 * clamp(18px, 5vw, 40px)); padding-inline: clamp(18px, 5vw, 40px); perspective: none; }
+  .shot { flex: 0 0 76%; scroll-snap-align: center; transform: rotateZ(calc(var(--i) * 1.5deg)); }
+}
+.lightbox { margin: auto; border: 0; padding: 0; background: transparent; max-width: min(92vw, 640px); max-height: 92vh; overflow: visible; }
+.lightbox::backdrop { background: #3a2228d9; }
+.lightbox img { display: block; max-width: 100%; max-height: 88vh; border-radius: 14px; box-shadow: 0 30px 80px #0006; }
+.lightbox-close { position: absolute; top: -14px; right: -14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--rose); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+
 /* Reveals: only hidden once JS is running; 4s fallback if the script never runs */
 @keyframes show { to { opacity: 1; transform: none; } }
 .js .reveal:not(.visible) { opacity: 0; transform: translateY(30px); animation: show 0s 4s forwards; }

@@ -59,3 +59,15 @@ test('price list matches the flyer', () => {
     assert.match(html, re, `${name} should be ${price}`);
   }
 });
+
+test('every image the page uses exists and has alt text', () => {
+  const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((t) => !/src=""/.test(t));
+  assert.ok(imgs.length >= 5);
+  for (const tag of imgs) {
+    const src = tag.match(/src="([^"]+)"/)[1];
+    assert.ok(fs.existsSync(path.join(root, src)), `${src} is missing`);
+    assert.match(tag, /\salt="/, `${src} needs an alt attribute`);
+    if (/gallery-|jodine/.test(src)) assert.match(tag, /alt="[^"]+"/, `${src} needs descriptive alt text`);
+  }
+  for (const m of html.matchAll(/data-full="([^"]+)"/g)) assert.ok(fs.existsSync(path.join(root, m[1])));
+});

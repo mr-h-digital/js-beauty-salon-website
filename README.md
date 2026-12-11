@@ -11,6 +11,8 @@ Built by [Mr. H Digital](https://mrhdigital.co.za). It's plain static HTML, CSS 
 - **Prices**: wash, blow and flat iron by length, plus treatments, Botox and trims.
 - **Specials**: R50 for pensioners (indefinitely) and R50 for students (Thursdays).
 - **Why J's**: the five promises from the flyer.
+- **Meet Jodine**: her portrait in a gold arch, with a short intro in her voice.
+- **Gallery**: salon photos that start as a fanned deck and spread out as you scroll (a swipeable strip on phones). Tap one to enlarge it.
 - **Month-end promo**: "Bring a friend and pop a balloon". The balloons pop with confetti.
 - **Booking form**: no backend. It opens WhatsApp with a message ready to send.
 
@@ -21,6 +23,8 @@ Built by [Mr. H Digital](https://mrhdigital.co.za). It's plain static HTML, CSS 
 | A price | `index.html`, in the `#prices` section. Each row looks like `<span>Short Hair</span><i></i><b>R60</b>`. Also update the row's `data-service` label, which is what appears in the booking dropdown. |
 | The WhatsApp number | `js/booking.js` (`NUMBER`, in international format, no `+`) **and** every `wa.me/` link and the displayed number in `index.html`. The tests check these all match. |
 | Hide the balloon promo (outside month end) | Add `hidden` to `<section id="promo" …>` in `index.html`. Remove it to bring the promo back. |
+| Gallery photos | Save as `images/gallery-<name>.webp` (800×1000, portrait), then copy a `<figure class="shot">` block in `#gallery`. Only use photos where clients are happy to appear. |
+| Jodine's intro | `#meet` in `index.html`. |
 | Specials | `#specials` in `index.html`. |
 | Colours and fonts | The variables at the top of `css/styles.css` (`--rose`, `--plum`, `--gold`, …). |
 
@@ -49,7 +53,8 @@ The tests check:
 - Salon address or area, and whether to show it.
 - Opening hours, or days she takes bookings.
 - Domain name.
-- Photos of her work, for a gallery section later.
+- That the "Meet Jodine" intro sounds like her.
+- More gallery photos, especially finished looks. Get clients' permission for any that show their faces.
 
 ## Credits and licences
 

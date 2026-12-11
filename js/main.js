@@ -100,6 +100,38 @@
     });
   }
 
+  /* ── Gallery: the photos start stacked like a fanned deck and spread out as
+        the section scrolls into view (--g goes 0 → 1). Tap to enlarge. ── */
+  const stage = document.querySelector('.gallery-stage');
+  if (stage && !reduced.matches) {
+    let gFrame = 0;
+    const setG = () => {
+      gFrame = 0;
+      const r = stage.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 when the stage's top enters the bottom of the screen, 1 once it's ~25% from the top.
+      const g = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+      stage.style.setProperty('--g', g.toFixed(3));
+    };
+    setG();
+    window.addEventListener('scroll', () => { if (!gFrame) gFrame = requestAnimationFrame(setG); }, { passive: true });
+    window.addEventListener('resize', setG);
+  }
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox && typeof lightbox.showModal === 'function') {
+    const big = lightbox.querySelector('img');
+    document.querySelectorAll('.shot button[data-full]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        big.src = btn.dataset.full;
+        big.alt = btn.querySelector('img').alt;
+        lightbox.showModal();
+      });
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.closest('.lightbox-close')) lightbox.close();
+    });
+  }
+
   /* ── 3D hair ── */
   const canvas = document.getElementById('hair-canvas');
   const toggle = document.getElementById('motion-toggle');
