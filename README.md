@@ -15,6 +15,7 @@ Built by [Mr. H Digital](https://mrhdigital.co.za). It's plain static HTML, CSS 
 - **Gallery**: salon photos that start as a fanned deck and spread out as you scroll (a swipeable strip on phones). Tap one to enlarge it.
 - **Month-end promo**: "Bring a friend and pop a balloon". The balloons pop with confetti.
 - **Booking form**: no backend. It opens WhatsApp with a message ready to send.
+- **On phones**: a bottom dock (Prices, Specials, Gallery, Book) within thumb reach that highlights the section you're in. The gallery becomes a swipe strip, and every tap target is at least 44px.
 
 ## Editing
 

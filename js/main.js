@@ -100,6 +100,19 @@
     });
   }
 
+  /* ── Phone dock: highlight the section you're in ── */
+  const dockLinks = [...document.querySelectorAll('.dock a[data-dock]')];
+  if (dockLinks.length && 'IntersectionObserver' in window) {
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        dockLinks.forEach((a) => a.classList.toggle('active', a.dataset.dock === e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    // Watch every section, so the highlight clears in ones the dock doesn't link to.
+    document.querySelectorAll('section[id]').forEach((sec) => watch.observe(sec));
+  }
+
   /* ── Gallery: the photos start stacked like a fanned deck and spread out as
         the section scrolls into view (--g goes 0 → 1). Tap to enlarge. ── */
   const stage = document.querySelector('.gallery-stage');

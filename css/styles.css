@@ -28,7 +28,7 @@
   --sans: 'Jost', system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
   font-family: var(--sans); font-weight: 400; color: var(--plum); line-height: 1.65; font-variant-numeric: lining-nums;
   background: radial-gradient(ellipse 90% 60% at 80% 0%, #fbe8e6 0%, transparent 60%), var(--blush);
@@ -119,6 +119,7 @@ main, .site-footer, .site-nav { position: relative; z-index: 1; }
 .price-card header h3 { color: #fff; font-family: var(--sans); font-weight: 500; font-size: 1.05rem; letter-spacing: .14em; text-transform: uppercase; }
 .icon { display: inline-grid; place-items: center; width: 54px; height: 54px; flex: none; border-radius: 50%; }
 .icon svg { width: 28px; height: 28px; }
+.why-grid .icon { display: grid; }
 .price-card .icon { border: 1.5px solid #ffffff80; color: #fff; }
 .price-list { list-style: none; }
 .price-list li { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
@@ -144,7 +145,7 @@ main, .site-footer, .site-nav { position: relative; z-index: 1; }
 .why-grid { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; max-width: 1080px; margin: 0 auto; }
 .why-grid li { background: #fdf4f2d9; border: 1px solid var(--line); border-radius: 18px; padding: 26px 12px 22px; text-align: center; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
 .why-grid .icon { color: var(--rose); border: 1.5px solid var(--gold-light); margin: 0 auto 14px; width: 62px; height: 62px; background: #fff; }
-.why-sign { text-align: center; color: var(--rose); font-size: 2.4rem; margin-top: 36px; }
+.why-sign { text-align: center; color: var(--rose); font-size: 2.4rem; margin: 36px auto 0; width: fit-content; max-width: 100%; padding: 6px 22px; border-radius: 999px; background: #f9e6e5d9; box-shadow: 0 0 40px 20px #f9e6e5b3; }
 @media (max-width: 900px) { .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .why-grid li:last-child { grid-column: span 2; } }
 
 /* Promo */
@@ -229,6 +230,27 @@ main, .site-footer, .site-nav { position: relative; z-index: 1; }
 .lightbox::backdrop { background: #3a2228d9; }
 .lightbox img { display: block; max-width: 100%; max-height: 88vh; border-radius: 14px; box-shadow: 0 30px 80px #0006; }
 .lightbox-close { position: absolute; top: -14px; right: -14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--rose); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+
+/* ── Phones: thumb-friendly dock, roomier tap targets, calmer letter-spacing ── */
+.dock { display: none; }
+@media (max-width: 760px) {
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: fixed; z-index: 30; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+    background: #fdf4f2f0; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 12px 34px #96224a33; padding: 6px; }
+  .dock a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; border-radius: 16px; text-decoration: none; color: var(--plum-soft); font-size: .72rem; letter-spacing: .04em; transition: background .25s, color .25s; -webkit-tap-highlight-color: transparent; }
+  .dock svg { width: 22px; height: 22px; }
+  .dock a.active { color: var(--rose); background: #f6d7d7; }
+  .dock a.dock-book { background: var(--rose); color: #fff; }
+  .dock a.dock-book.active { background: var(--rose-deep); color: #fff; }
+  .nav-cta { min-height: 44px; display: inline-flex; align-items: center; }
+  .hero-note { letter-spacing: .1em; }
+  .promo-badge { letter-spacing: .08em; }
+  .footer-words { letter-spacing: .2em; }
+  .why-sign { font-size: 2rem; }
+  .book-form .check { min-height: 44px; }
+  .book-form .check input { width: 22px; height: 22px; }
+  .lightbox-close { top: 8px; right: 8px; }
+}
 
 /* Reveals: only hidden once JS is running; 4s fallback if the script never runs */
 @keyframes show { to { opacity: 1; transform: none; } }
